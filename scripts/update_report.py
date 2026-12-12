@@ -7,7 +7,7 @@
 用法:
   python3 update_report.py --names names.txt --out 日报.html \
       [--date 2026年12月12日] [--quote "每日金句"] [--threshold 6999] \
-      [--checks checks.txt] [--template /path/to/assets/report.html]
+      [--checks checks.txt] [--alias alias.txt] [--template /path/to/assets/report.html]
 
 names.txt 格式：每行 "昵称 空格 步数"，昵称可含空格，最后一个数字为步数。
 
@@ -56,6 +56,8 @@ def main():
                     help='榜外已自证名单（每行一个昵称）：发了截图但不在步数榜上，列进"已自证"组并标注榜外')
     ap.add_argument('--exclude', default='',
                     help='永久排除名单（每行一个昵称，如纪委本人/小号），任何分组都不出现')
+    ap.add_argument('--alias', default='',
+                    help='别名归并文件（每行「微信原名 制表符 榜上新名」）：改过微信名的人，原名不再算"未进榜"')
     ap.add_argument('--template', default=DEFAULT_TPL, help='网页模板路径')
     args = ap.parse_args()
 
@@ -135,6 +137,26 @@ def main():
                     if e not in cur:
                         cur.append(e)
                 html = html[:m.start()] + 'var EXCLUDE_ALWAYS = ' + json.dumps(cur, ensure_ascii=False) + ';' + html[m.end():]
+
+    # 3.8) 别名归并：改过微信名的人（原名:榜上新名），原名不再算"未进榜"
+    if args.alias:
+        pairs = {}
+        with open(args.alias, encoding='utf-8') as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith('#'):
+                    continue
+                parts = re.split(r'[\t\u3000]|\s{2,}|,|，|=>|=', line, maxsplit=1)
+                if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+                    pairs[parts[0].strip()] = parts[1].strip()
+                else:
+                    print('跳过无法解析的别名行:', line, file=sys.stderr)
+        if pairs:
+            html, n5 = re.subn(r'var ALIAS = \{.*?\};',
+                              'var ALIAS = ' + json.dumps(pairs, ensure_ascii=False) + ';',
+                              html, count=1, flags=re.S)
+            if n5 != 1:
+                print('警告：未找到 ALIAS 对象，别名归并可能未注入', file=sys.stderr)
 
     # 4) 日期
     if args.date:

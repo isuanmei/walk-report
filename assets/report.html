@@ -197,6 +197,9 @@ var EXCLUDE_ALWAYS = ["油多拉班主任", "油多拉小芝麻", "酒煮酸梅"
 // 榜外已自证：发了步数截图、但没进微信运动榜的人（如用华为运动健康）。列进"已自证"组，标注"榜外"。
 var EXTRA_SELF = [];
 var NOT_IN_BOARD = [];
+// 【别名归并】改过微信名的人：群成员名单里还留着"微信原名"，但他本人已在榜上（用新名字）。
+// 格式 原名:榜上新名。新名在榜上时，原名不再进"请赶紧点小程序入群"，也不重复计数。
+var ALIAS = {};
 
 var state = { rows: [] }; // {name, steps, self, leave}
 
@@ -301,6 +304,7 @@ function renderReport(){
   var ninners=(typeof NOT_IN_BOARD!=='undefined'?NOT_IN_BOARD:[]).filter(function(n){
     if(EXCLUDE_ALWAYS.indexOf(n)>=0) return false;
     if(inBoard[n]) return false;                       // 已在榜上：不必再催入群
+    if(typeof ALIAS!=='undefined'&&ALIAS[n]&&inBoard[ALIAS[n]]) return false; // 改过名：原名不是另一个人，不催
     if(typeof EXTRA_SELF!=='undefined'&&EXTRA_SELF.indexOf(n)>=0) return false;  // 榜外已自证：也算处理过
     for(var k in inBoard){                             // 昵称略有差异也认（互相包含且够长）
       if(k.length>=4&&n.length>=4&&(k.indexOf(n)>=0||n.indexOf(k)>=0)) return false;

@@ -58,10 +58,13 @@
   .check li:before{ content:"☐"; position:absolute; left:0; color:#1E7A48; font-size:16px; }
   footer{ margin-top:36px; border-top:1px solid #DDD5C2; padding-top:14px; font-size:12.5px; color:#7A8880; }
   @media print{
-    body{ background:#fff; font-size:13.2px; }
+    body{ background:#fff; font-size:12.6px; line-height:1.62; }
     .page{ padding:0; max-width:none; }
-    .step{ box-shadow:none; }
-    h2{ page-break-after:avoid; }
+    .step{ box-shadow:none; padding:13px 16px 12px; margin:11px 0; }
+    h2{ margin:20px 0 8px; font-size:18px; page-break-after:avoid; }
+    .lead{ font-size:14px; }
+    .quote{ padding:11px 14px; margin:10px 0; }
+    footer{ margin-top:22px; }
     a{ color:#1B4A32; text-decoration:none; }
   }
 </style>

@@ -19,7 +19,17 @@
 2. 整个文件夹放进 `~/.workbuddy/skills/`（Windows：`C:\Users\你的用户名\.workbuddy\skills\`，没有 `skills` 就自己建一个）；
 3. 重启 WorkBuddy，技能列表里能看到 `walk-report` 就装好了。
 
-zip 里还带了一份 `START-HERE.txt`，是写给人看的白话版说明，可以先读它。
+zip 里还带了两份人看的说明：
+
+- `MANUAL.html` / `MANUAL.pdf` — **新手图文操作手册**（十步，假设你从没用过 WorkBuddy，带界面截图）。第一次装，照着它做最快；
+- `START-HERE.txt` — 一页纸速查，纯文字，手机上也能读。
+
+## 新手手册
+
+- [MANUAL.html](MANUAL.html)（浏览器打开，图文并茂，含截图）
+- [MANUAL.pdf](MANUAL.pdf)（打印/微信传阅）
+
+手册从「电脑上还没有 WorkBuddy」开始，一步步写到「长图发群」，中间包含路径怎么找、多套一层怎么修、网页勾不了怎么办这些真实会卡住的地方。
 
 ## 它解决什么问题
 
